@@ -8,6 +8,16 @@ const kb = n => n > 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.
 const fecha = t => new Date(t).toLocaleDateString('es');
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
+/* ---------- LISTA DE DOCUMENTOS DEL REPOSITORIO ---------- */
+/* Añade aquí todos los PDFs que subas a GitHub. 
+   El campo "archivo" debe coincidir EXACTAMENTE con el nombre del archivo en GitHub. */
+const docsRepositorio = [
+  { id: 'libro', nombre: 'Libro de horarios 2026', archivo: 'libro_horarios.pdf', desc: 'Del repositorio · se actualiza al subir libro_horarios.pdf', icono: '📘' },
+  { id: 'convenio', nombre: 'Convenio', archivo: 'Convenio.pdf', desc: 'Documento oficial del convenio', icono: '📄' }
+  // Para añadir otro, pon una coma al final de la línea anterior y añade otra igual:
+  // { id: 'otro', nombre: 'Otro Documento', archivo: 'otro.pdf', desc: 'Descripción', icono: '📑' }
+];
+
 /* ---------- almacenamiento (IndexedDB): 'meta' = datos pequeños, 'blob' = el PDF ---------- */
 let dbp = null;
 const db = () => dbp || (dbp = new Promise((ok, ko) => {
@@ -44,11 +54,22 @@ async function render() {
   const txt = norm($('#dc-buscar').value.trim()), orden = $('#dc-orden').value;
   const vis = lista.filter(m => !txt || norm(m.name).includes(txt));
   vis.sort(orden === 'reciente' ? (a, b) => b.date - a.date : (a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
-  const libro = !txt || norm('Libro de horarios 2026 repositorio').includes(txt);
-  let h = libro ? '<div class="dc-item dc-fijo" data-id="libro"><div class="dc-ico">📘</div><div class="dc-info"><b>Libro de horarios 2026</b><small>Del repositorio · se actualiza al subir libro_horarios.pdf</small></div></div>' : '';
+  
+  let h = '';
+  // 1. Pintamos los documentos del repositorio
+  docsRepositorio.forEach(doc => {
+    if (!txt || norm(doc.nombre + ' ' + doc.desc).includes(txt)) {
+      h += '<div class="dc-item dc-fijo" data-id="' + doc.id + '"><div class="dc-ico">' + doc.icono + '</div><div class="dc-info"><b>' + doc.nombre + '</b><small>' + doc.desc + '</small></div></div>';
+    }
+  });
+
+  // 2. Pintamos los documentos locales (los que sube el usuario)
   h += vis.map(m => '<div class="dc-item" data-id="' + m.id + '"><div class="dc-ico">📄</div><div class="dc-info"><b>' + esc(m.name) + '</b><small>' + kb(m.size) + (m.pages ? ' · ' + m.pages + ' págs' : '') + ' · ' + fecha(m.date) + '</small></div>' +
     '<button data-a="ren" title="Cambiar nombre">✏️</button><button data-a="dl" title="Guardar o compartir">⬇</button><button data-a="del" title="Eliminar">🗑️</button></div>').join('');
-  if (!vis.length) h += '<p class="dc-vacio">' + (lista.length ? 'Ningún documento coincide con la búsqueda.' : 'Todavía no has guardado ningún PDF.<br>Pulsa <b>＋ Añadir PDF</b> para guardar el primero.') + '</p>';
+
+  const totalDocs = vis.length + docsRepositorio.length;
+  if (totalDocs === 0) h += '<p class="dc-vacio">' + (lista.length || docsRepositorio.length ? 'Ningún documento coincide con la búsqueda.' : 'Todavía no has guardado ningún PDF.<br>Pulsa <b>＋ Añadir PDF</b> para guardar el primero.') + '</p>';
+  
   el.innerHTML = h;
   const total = lista.reduce((s, m) => s + m.size, 0);
   $('#dc-resumen').textContent = lista.length ? lista.length + ' documento' + (lista.length > 1 ? 's' : '') + ' · ' + kb(total) + ' guardados en este dispositivo. Si borras los datos del navegador, se pierden.' : 'Los PDF que añadas se guardan en este dispositivo y se pueden leer sin conexión.';
@@ -72,8 +93,7 @@ function descargar(blob, nombre) {
 }
 async function compartir(blob, nombre) {
   const f = new File([blob], nombre.replace(/\.pdf$/i, '') + '.pdf', { type: 'application/pdf' });
-  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: nombre }); return; } }
-  catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: nombre }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   descargar(blob, nombre);
 }
 async function accion(a, id) {
@@ -88,7 +108,7 @@ function enlazar() {
   $('#dc-buscar').addEventListener('input', render); $('#dc-orden').addEventListener('change', render);
   $('#dc-lista').addEventListener('click', e => {
     const b = e.target.closest('button[data-a]'), it = e.target.closest('.dc-item'); if (!it) return;
-    const id = it.dataset.id === 'libro' ? 'libro' : +it.dataset.id;
+    const id = it.dataset.id === 'libro' || docsRepositorio.find(d => d.id === it.dataset.id) ? it.dataset.id : +it.dataset.id;
     if (b) accion(b.dataset.a, id); else abrirDoc(id);
   });
 }
@@ -119,7 +139,6 @@ function crearVisor() {
   window.addEventListener('keydown', e => { if (abierto && e.key === 'Escape') history.back(); });
   window.addEventListener('resize', () => { if (abierto && V && V.pdf) { layout(); schedule(); } });
   s.addEventListener('wheel', e => { if (!e.ctrlKey || !V || !V.pdf) return; e.preventDefault(); const r = s.getBoundingClientRect(); setZoom(V.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-  // pellizco con dos dedos y doble toque para ampliar / volver al ancho de pantalla
   let pin = null, tap = null, ult = null, pend = null, rafP = 0;
   const aplicar = () => { rafP = 0; if (pend) { setZoom(pend.z, pend.fx, pend.fy); pend = null; } };
   const finPellizco = () => { if (rafP) { cancelAnimationFrame(rafP); } aplicar(); pin = null; if (V) V.pinch = false; schedule(); };
@@ -244,11 +263,36 @@ async function abrirVisor(o) {
 }
 function abrirDoc(id) {
   if (id === 'libro') return window.docsAbrirLibro();
+  if (docsRepositorio.find(d => d.id === id)) return window.docsAbrirDocRepo(id);
+  
   const m = lista.find(x => x.id === id); if (!m) return;
   abrirVisor({ titulo: m.name, meta: m, last: m.last, getBlob: () => blobDe(id) });
 }
+
+// Mantenemos esta función por si la usas en otro sitio
 window.docsAbrirLibro = function (page) {
-  let last = null; try { last = JSON.parse(localStorage.getItem('dc_last_libro')); } catch (_) {}
-  return abrirVisor({ titulo: 'Libro de horarios 2026', lastKey: 'dc_last_libro', last, page, getBlob: async () => { const r = await fetch('./libro_horarios.pdf'); if (!r.ok) throw 0; return r.blob(); } });
+  return window.docsAbrirDocRepo('libro', page);
 };
+
+// NUEVA FUNCIÓN PARA ABRIR CUALQUIER DOCUMENTO DEL REPOSITORIO
+window.docsAbrirDocRepo = function (docId, page) {
+  const doc = docsRepositorio.find(d => d.id === docId);
+  if (!doc) return;
+  
+  let last = null; 
+  try { last = JSON.parse(localStorage.getItem('dc_last_' + doc.id)); } catch (_) {}
+  
+  return abrirVisor({ 
+    titulo: doc.nombre, 
+    lastKey: 'dc_last_' + doc.id, 
+    last, 
+    page, 
+    getBlob: async () => { 
+      const r = await fetch('./' + doc.archivo); 
+      if (!r.ok) throw 0; 
+      return r.blob(); 
+    } 
+  });
+};
+
 })();
