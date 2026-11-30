@@ -53,10 +53,9 @@ window.togglePanelParadas = function () {
 
 /* ============ Horarios de hoy ============ */
 const dtf = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', weekday: 'short', month: 'numeric' });
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function todayInfo() {
   const p = {}; dtf.formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
-  return { wd: p.weekday, month: +p.month, text: cap(new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())) };
+  return { wd: p.weekday, month: +p.month, text: new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()) };
 }
 // GTFS service ids look like L1A11_L1A3: line 1, group A, 11 coches (→ «11 coches A» in the book), shift 3
 const parseSvc = svc => { const m = /^L([A-Z]\d*|\d+)([A-Z])(\d+)([A-Z]?)_/.exec(svc); return m ? { line: m[1], letter: m[2], n: +m[3] } : null; };
@@ -127,7 +126,7 @@ window.abrirHoy = (lid, i, nombre, tipo) => {
 /* ============ Archivos ============ */
 const FILES = [
   ['horarios_ordinarias.json', 'Líneas ordinarias'], ['horarios_madrugada.json', 'Madrugada y polígonos'], ['horarios_buho.json', 'Búhos'],
-  ['horarios_futbol.json', 'Fútbol'], ['horarios_especiales.json', 'Servicios especiales'], ['horarios_lanzaderas.json', 'Lanzaderas y universidad'], ['horarios_personal.json', 'Coches de personal'],
+  ['horarios_futbol.json', 'Fútbol'], ['horarios_especiales.json', 'Servicios especiales'], ['docs.js', 'Documentos (código)'], ['docs.css', 'Documentos (diseño)'], ['pdfjs.min.mjs', 'Visor PDF (pdf.js)'], ['pdfjs.worker.min.mjs', 'Visor PDF (motor)'], ['horarios_lanzaderas.json', 'Lanzaderas y universidad'], ['horarios_personal.json', 'Coches de personal'],
   ['libro_horarios.pdf', 'Libro de horarios (PDF)'], ['gtfs.zip', 'GTFS: paradas, trazados y viajes'], ['manual.md', 'Texto de Manuales y Normativa'],
   ['index.html', 'Estructura de la app'], ['styles.css', 'Estilos originales'], ['app.css', 'Diseño nuevo'], ['gtfs.css', 'Estilos de horarios públicos'], ['buses.css', 'Estilos de buses en directo'],
   ['main.js', 'Lógica principal'], ['gtfs.js', 'Horarios públicos (GTFS)'], ['buses.js', 'Buses en directo'], ['extras.js', 'Mis paradas, hoy, archivos y manual'],
@@ -147,20 +146,6 @@ function renderArch() {
   renderMis();
 }
 window.archInit = renderArch;
-
-/* ============ Documentos PDF (accesos directos) ============ */
-const PDFS = [
-  ['libro_horarios.pdf', 'Libro de horarios', '📘']
-  // añade aquí más líneas igual que esta, una por documento:
-  // ['otro_archivo.pdf', 'Nombre que se ve en el botón', '📄'],
-];
-function renderPdfs() {
-  const el = $('#lista-pdfs'); if (!el) return;
-  el.innerHTML = PDFS.length ? PDFS.map(([f, l, ic]) =>
-    `<a class="btn-manual" href="${esc(f)}" target="_blank" rel="noopener"><span style="font-size:1.3rem;margin-right:10px;">${ic || '📄'}</span>${esc(l)}</a>`
-  ).join('') : '<p class="mu">No hay documentos configurados todavía.</p>';
-}
-window.pdfsInit = renderPdfs;
 
 /* ============ Manuales y normativa: texto con formato ============ */
 function inline(s) {

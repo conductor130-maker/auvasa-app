@@ -1,0 +1,39 @@
+/* Documentos: lista de PDF guardados y visor */
+.tipo-documentos { background: linear-gradient(135deg, #2c7a7b, #1d5556); }
+#pantalla-documentos h2 { margin-bottom: 10px; }
+.dc-barra-acc { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+.dc-add { display: inline-block; padding: 10px 16px; border-radius: 10px; background: var(--azul); color: #fff; font-weight: 600; cursor: pointer; }
+.dc-buscar, .dc-orden { flex: 1; min-width: 120px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--tarjeta); color: var(--texto); font-family: inherit; font-size: .95rem; }
+.dc-orden { flex: 0 0 auto; min-width: 0; margin-left: auto; }
+.dc-buscar { order: 3; flex: 1 1 100%; }
+.dc-nota { font-size: .78rem; color: var(--texto-secundario); line-height: 1.5; margin: 0 0 10px; }
+.dc-msg-top { background: #fff8e1; color: #6b4e00; border: 1px solid #f1d27a; border-radius: 10px; padding: 9px 12px; font-size: .85rem; margin-bottom: 10px; }
+.dc-msg-top.dc-err { background: #fdecea; color: #7a1c14; border-color: #f0a8a0; }
+.dc-item { display: flex; align-items: center; gap: 8px; background: var(--tarjeta); border-radius: 12px; padding: 10px 10px 10px 12px; margin-bottom: 8px; box-shadow: var(--sombra); cursor: pointer; }
+.dc-item:active { transform: scale(.99); }
+.dc-ico { font-size: 1.6rem; }
+.dc-info { flex: 1; min-width: 0; }
+.dc-info b { display: block; font-size: .95rem; line-height: 1.3; word-break: break-word; }
+.dc-info small { color: var(--texto-secundario); font-size: .75rem; }
+.dc-item button { padding: 8px 10px; border: 1px solid var(--borde); border-radius: 8px; background: var(--fondo); color: var(--azul); font-family: inherit; font-size: 1rem; cursor: pointer; }
+.dc-fijo { border-left: 4px solid #2c7a7b; }
+.dc-vacio { text-align: center; color: var(--texto-secundario); padding: 26px 10px; line-height: 1.6; }
+
+/* Visor a pantalla completa */
+.dc-visor { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; background: #3a3f47; }
+.dc-visor.oculto { display: none; }
+body.dc-bloqueo { overflow: hidden; }
+.dc-barra { display: flex; align-items: center; gap: 8px; padding: 8px 10px; padding-top: calc(8px + env(safe-area-inset-top, 0px)); background: #20242b; color: #fff; }
+.dc-barra2 { padding-top: 6px; padding-bottom: 6px; background: #2a2f37; }
+.dc-barra button { min-width: 40px; height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: #3d4450; color: #fff; font-family: inherit; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.dc-tit { flex: 1; min-width: 0; font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-sp { flex: 1; }
+.dc-zoom { min-width: 48px; text-align: center; font-size: .9rem; }
+.dc-ir { width: 58px; height: 36px; border: 0; border-radius: 8px; text-align: center; font-family: inherit; font-size: 1rem; }
+.dc-pag { font-size: .9rem; }
+.dc-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.dc-paginas { width: max-content; min-width: 100%; padding: 8px 6px; box-sizing: border-box; }
+.dc-pg { display: block; margin: 0 auto 8px; width: var(--pw); height: calc(var(--pw) * var(--r)); background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
+.dc-pg canvas { display: block; width: 100%; height: 100%; pointer-events: none; }  /* el dedo se apoya en la hoja, que no se sustituye al redibujar */
+.dc-msg { position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #fff; padding: 0 24px; line-height: 1.6; pointer-events: none; }
+.dc-msg button { pointer-events: auto; margin-top: 10px; padding: 10px 16px; border: 0; border-radius: 10px; background: #fff; color: #20242b; font-family: inherit; font-weight: 700; }

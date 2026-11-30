@@ -2,19 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#005AA0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Horarios AUVASA</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="gtfs.css">
   <link rel="stylesheet" href="buses.css">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="docs.css">
 </head>
 <body>
 
@@ -25,9 +23,9 @@
   <div class="cabecera-top">
     <button id="btn-atras" class="btn-atras oculto" onclick="volverAtras()" aria-label="Atrás">‹</button><h1><img src="icon-192.png" class="logo" alt=""><span>AUVASA</span></h1>
     <div class="acciones">
-      <button id="btnBuscar" title="Buscar" aria-label="Buscar">🔍</button>
-      <button id="btnOscuro" title="Modo oscuro" aria-label="Modo oscuro">🌓</button>
-      <button id="btnFavoritos" title="Mis turnos" aria-label="Mis turnos">⭐</button>
+      <button id="btnBuscar" title="Buscar">🔍</button>
+      <button id="btnOscuro" title="Modo oscuro">🌓</button>
+      <button id="btnFavoritos" title="Mis turnos">⭐</button>
     </div>
   </div>
   <div id="barraBusqueda" class="barra-busqueda oculto">
@@ -53,7 +51,6 @@
       <button onclick="mostrarLineas('manual')"><span>📖</span>Manuales y normativa</button>
       <button onclick="irA('pantalla-archivos')"><span>📁</span>Archivos</button>
       <button onclick="irA('pantalla-gtfs')"><span>📅</span>Horarios públicos (GTFS)</button>
-      <button onclick="irA('pantalla-pdfs')"><span>📎</span>Documentos PDF</button>
     </div>
   </section>
 
@@ -110,6 +107,18 @@
     <div id="hoy-lista"></div>
   </section>
 
+  <section id="pantalla-documentos" class="pantalla">
+    <h2>📄 Documentos</h2>
+    <div id="dc-aviso"></div>
+    <div class="dc-barra-acc">
+      <label class="dc-add">＋ Añadir PDF<input id="dc-add" type="file" accept="application/pdf,.pdf" multiple hidden></label>
+      <input id="dc-buscar" class="dc-buscar" type="search" placeholder="Buscar documento…">
+      <select id="dc-orden" class="dc-orden"><option value="nombre">A–Z</option><option value="reciente">Recientes</option></select>
+    </div>
+    <p class="dc-nota" id="dc-resumen"></p>
+    <div id="dc-lista"></div>
+  </section>
+
   <section id="pantalla-archivos" class="pantalla">
     <h2>📁 Archivos</h2>
     <div class="arch-nota"><b>Qué subir al repositorio y cuándo</b><br>
@@ -123,12 +132,6 @@
     <h3 class="sec-tit">Mis archivos en este dispositivo</h3>
     <label class="arch-add">＋ Añadir archivos<input id="arch-add" type="file" multiple hidden></label>
     <div id="arch-mis"></div>
-  </section>
-
-  <!-- NUEVA PANTALLA: DOCUMENTOS PDF -->
-  <section id="pantalla-pdfs" class="pantalla">
-    <h2>📎 Documentos</h2>
-    <div class="lista-pdfs" id="lista-pdfs"></div>
   </section>
 
   <section id="pantalla-buses" class="pantalla">
@@ -167,12 +170,6 @@
   </div>
 </div>
 
-<!-- AVISO DE NUEVA VERSIÓN -->
-<div id="banner-update" class="banner-update oculto">
-  <span>Hay una versión nueva de la app</span>
-  <button id="btn-actualizar">Actualizar</button>
-</div>
-
 <nav id="navbar">
   <button data-go="pantalla-tipos" class="activo"><span>🏠</span>Inicio</button>
   <button data-go="pantalla-buses"><span>🚍</span>En directo</button>
@@ -184,6 +181,7 @@
 <script src="gtfs.js"></script>
 <script src="buses.js"></script>
 <script src="extras.js"></script>
+<script src="docs.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
