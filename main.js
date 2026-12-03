@@ -86,7 +86,7 @@ function irA(id, pushHistory = true) {
   if (id === 'pantalla-buses' && window.bxInit) window.bxInit();
   if (id === 'pantalla-hoy' && window.hoyInit) window.hoyInit();
   if (id === 'pantalla-archivos' && window.archInit) window.archInit();
-  if (id === 'pantalla-documentos' && window.docsInit) window.docsInit();
+  if (id === 'pantalla-documentos' && window.docsInit) window.docsInit(pushHistory);
   if (window.navActivo) window.navActivo(id);
   
   const btnAtras = document.getElementById('btn-atras');

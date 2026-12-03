@@ -110,13 +110,26 @@
   <section id="pantalla-documentos" class="pantalla">
     <h2>📄 Documentos</h2>
     <div id="dc-aviso"></div>
-    <div class="dc-barra-acc">
-      <label class="dc-add">＋ Añadir PDF<input id="dc-add" type="file" accept="application/pdf,.pdf" multiple hidden></label>
-      <input id="dc-buscar" class="dc-buscar" type="search" placeholder="Buscar documento…">
-      <select id="dc-orden" class="dc-orden"><option value="nombre">A–Z</option><option value="reciente">Recientes</option></select>
+    <div class="dc-tabs"><button id="dc-t-comp" class="dc-tab dc-tab-on">📚 Compartidos</button><button id="dc-t-mis" class="dc-tab">👤 Mis documentos</button></div>
+    <div id="dc-panel-comp">
+      <div class="dc-barra-acc"><input id="dc-c-buscar" class="dc-buscar" type="search" placeholder="Buscar en los documentos compartidos…"></div>
+      <div class="dc-barra-acc"><button id="dc-c-act" class="dc-btn">↻ Actualizar</button><button id="dc-c-todo" class="dc-btn">⬇ Guardar todo sin conexión</button></div>
+      <p class="dc-nota" id="dc-c-nota"></p>
+      <div id="dc-c-lista"></div>
     </div>
-    <p class="dc-nota" id="dc-resumen"></p>
-    <div id="dc-lista"></div>
+    <div id="dc-panel-mis" hidden>
+      <div class="dc-barra-acc">
+        <label class="dc-add">＋ Añadir PDF<input id="dc-add" type="file" accept="application/pdf,.pdf" multiple hidden></label>
+        <button id="dc-nueva" class="dc-btn">📁 Nueva carpeta</button>
+      </div>
+      <div class="dc-barra-acc"><input id="dc-buscar" class="dc-buscar" type="search" placeholder="Buscar en todos los documentos…"></div>
+      <div class="dc-barra-acc">
+        <select id="dc-orden" class="dc-orden"><option value="manual">Mi orden</option><option value="az">A–Z</option><option value="reciente">Recientes</option></select>
+        <button id="dc-ordenar" class="dc-btn">↕ Ordenar</button>
+      </div>
+      <p class="dc-nota" id="dc-resumen"></p>
+      <div id="dc-lista"></div>
+    </div>
   </section>
 
   <section id="pantalla-archivos" class="pantalla">

@@ -13,9 +13,7 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
    El campo "archivo" debe coincidir EXACTAMENTE con el nombre del archivo en GitHub. */
 const docsRepositorio = [
   { id: 'libro', nombre: 'Libro de horarios 2026', archivo: 'libro_horarios.pdf', desc: 'Del repositorio · se actualiza al subir libro_horarios.pdf', icono: '📘' },
-  { id: 'convenio', nombre: 'Convenio', archivo: 'Convenio.pdf', desc: 'Documento oficial del convenio', icono: '📄' },
-   { id: 'convenio', nombre: 'Convenio', archivo: 'Convenio.pdf', desc: 'Documento oficial del convenio', icono: '📄' },
-   { id: 'otro', nombre: 'Otro Documento', archivo: 'Como_agregar_documentos.pdf', desc: 'Descripción', icono: '📑' }
+  { id: 'convenio', nombre: 'Convenio', archivo: 'Convenio.pdf', desc: 'Documento oficial del convenio', icono: '📄' }
   // Para añadir otro, pon una coma al final de la línea anterior y añade otra igual:
   // { id: 'otro', nombre: 'Otro Documento', archivo: 'otro.pdf', desc: 'Descripción', icono: '📑' }
 ];
