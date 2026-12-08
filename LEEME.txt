@@ -1,0 +1,30 @@
+DOCUMENTOS COMPARTIDOS
+======================
+Todo PDF que pongas dentro de esta carpeta (o de sus subcarpetas) lo ven todos los usuarios de la app,
+en Documentos > Compartidos.
+
+COMO SUBIR UN PDF
+  1. En GitHub, abre la carpeta "documentos" del repositorio app-auvasa.
+  2. Add file > Upload files, elige los PDF y pulsa "Commit changes".
+  3. En 1 o 2 minutos aparece en la app (pulsando "Actualizar", o solo a los 15 minutos).
+
+COMO HACER UNA CARPETA (por ejemplo "Normativas")
+  1. Dentro de "documentos": Add file > Create new file.
+  2. En el nombre escribe:  Normativas/.gitkeep   (la barra / crea la carpeta) y pulsa "Commit changes".
+  3. Abre la carpeta nueva y sube dentro los PDF como en el paso anterior.
+  Las subcarpetas dentro de subcarpetas se crean igual:  Normativas/Seguridad/.gitkeep
+
+PARA ORDENARLOS
+  El orden es alfabetico. Si quieres otro orden, empieza el nombre con un numero:
+     01 Reglamento.pdf   02 Convenio.pdf   03 Protocolo.pdf
+  En la app el numero (1 a 3 cifras) no se ve: sale "Reglamento", "Convenio", "Protocolo".
+  Valen tambien "01 - Reglamento.pdf", "01_Reglamento.pdf" o "1. Reglamento.pdf". Un ano como "2026 Convenio.pdf" se deja tal cual.
+  Los guiones bajos se ven como espacios:  Mandos_interiores.pdf  ->  "Mandos interiores".
+
+PARA SUSTITUIR UN PDF POR UNA VERSION NUEVA
+  Sube el nuevo con el MISMO nombre. En los moviles aparece marcado "Actualizado" y se descarga de nuevo.
+
+PARA BORRAR
+  Abre el PDF en GitHub > icono de la papelera > Commit changes.
+
+Los archivos que no sean PDF (como este LEEME.txt o .gitkeep) no se muestran en la app.

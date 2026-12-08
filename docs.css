@@ -4,8 +4,8 @@
 .dc-barra-acc { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
 .dc-add { display: inline-block; padding: 10px 16px; border-radius: 10px; background: var(--azul); color: #fff; font-weight: 600; cursor: pointer; }
 .dc-buscar, .dc-orden { flex: 1; min-width: 120px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--tarjeta); color: var(--texto); font-family: inherit; font-size: .95rem; }
-.dc-orden { flex: 0 0 auto; min-width: 0; margin-left: auto; }
-.dc-buscar { order: 3; flex: 1 1 100%; }
+.dc-orden { flex: 0 0 auto; min-width: 0; }
+.dc-buscar { flex: 1 1 100%; }
 .dc-nota { font-size: .78rem; color: var(--texto-secundario); line-height: 1.5; margin: 0 0 10px; }
 .dc-msg-top { background: #fff8e1; color: #6b4e00; border: 1px solid #f1d27a; border-radius: 10px; padding: 9px 12px; font-size: .85rem; margin-bottom: 10px; }
 .dc-msg-top.dc-err { background: #fdecea; color: #7a1c14; border-color: #f0a8a0; }
@@ -37,3 +37,28 @@ body.dc-bloqueo { overflow: hidden; }
 .dc-pg canvas { display: block; width: 100%; height: 100%; pointer-events: none; }  /* el dedo se apoya en la hoja, que no se sustituye al redibujar */
 .dc-msg { position: absolute; left: 0; right: 0; top: 45%; text-align: center; color: #fff; padding: 0 24px; line-height: 1.6; pointer-events: none; }
 .dc-msg button { pointer-events: auto; margin-top: 10px; padding: 10px 16px; border: 0; border-radius: 10px; background: #fff; color: #20242b; font-family: inherit; font-weight: 700; }
+
+.dc-btn { padding: 10px 14px; border: 1px solid var(--borde); border-radius: 10px; background: var(--tarjeta); color: var(--azul); font-family: inherit; font-weight: 600; font-size: .95rem; cursor: pointer; }
+.dc-btn.dc-on { background: var(--azul); color: #fff; }
+.dc-ruta { font-size: .88rem; margin: 2px 0 10px; line-height: 1.9; color: var(--texto-secundario); }
+.dc-ruta button { border: 0; background: none; color: var(--azul); font-family: inherit; font-size: inherit; font-weight: 600; padding: 2px 4px; cursor: pointer; }
+.dc-ruta b { color: var(--texto); }
+.dc-carpeta { border-left: 4px solid #e6a100; }
+.dc-item button:disabled { opacity: .3; }
+.dc-hoja { position: fixed; inset: 0; z-index: 3500; display: flex; align-items: flex-end; }
+.dc-hoja.oculto { display: none; }
+.dc-hoja-fondo { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.dc-hoja-caja { position: relative; width: 100%; max-height: 75vh; display: flex; flex-direction: column; background: var(--tarjeta); color: var(--texto); border-radius: 18px 18px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 20px rgba(0,0,0,.3); }
+.dc-hoja-tit { font-weight: 700; padding: 2px 4px 10px; word-break: break-word; }
+.dc-hoja-lista { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.dc-hoja-lista button { text-align: left; padding: 13px 14px; border: 1px solid var(--borde); border-radius: 12px; background: var(--fondo); color: var(--texto); font-family: inherit; font-size: 1rem; cursor: pointer; }
+.dc-hoja-lista button:disabled { opacity: .45; }
+.dc-hoja-lista button.dc-peligro { color: #c0392b; }
+.dc-hoja-x { margin-top: 10px; padding: 13px; border: 0; border-radius: 12px; background: var(--azul); color: #fff; font-family: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+
+[hidden] { display: none !important; }
+.dc-tabs { display: flex; gap: 6px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 12px; padding: 4px; margin: 4px 0 12px; }
+.dc-tab { flex: 1; padding: 10px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--texto-secundario); font-family: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.dc-tab.dc-tab-on { background: var(--azul); color: #fff; }
+.dc-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #e6f7ec; color: #17803d; font-size: .72rem; font-weight: 700; }
+.dc-badge-act { background: #fff3d6; color: #8a5a00; }
